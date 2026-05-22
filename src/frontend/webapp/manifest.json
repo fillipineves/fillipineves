@@ -1,0 +1,211 @@
+{
+  "_version": "1.58.0",
+  "sap.app": {
+    "id": "com.empresa.tmpc",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "configService": {
+        "uri": "/sap/opu/odata/sap/ZTMPC_CONFIG_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/config/metadata.xml"
+        }
+      },
+      "masterService": {
+        "uri": "/sap/opu/odata/sap/ZTMPC_MASTER_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/master/metadata.xml"
+        }
+      },
+      "planService": {
+        "uri": "/sap/opu/odata/sap/ZTMPC_PLAN_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/plan/metadata.xml"
+        }
+      },
+      "foService": {
+        "uri": "/sap/opu/odata/sap/ZTMPC_FO_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/fo/metadata.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": false
+    },
+    "supportedThemes": [
+      "sap_horizon",
+      "sap_fiori_3"
+    ]
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "com.empresa.tmpc.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.ui.table": {},
+        "sap.ui.layout": {},
+        "sap.ui.comp": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.empresa.tmpc.i18n.i18n"
+        }
+      },
+      "config": {
+        "dataSource": "configService",
+        "settings": {
+          "useBatch": false,
+          "refreshAfterChange": false
+        }
+      },
+      "master": {
+        "dataSource": "masterService",
+        "settings": {
+          "useBatch": false,
+          "refreshAfterChange": true
+        }
+      },
+      "plan": {
+        "dataSource": "planService",
+        "settings": {
+          "useBatch": false,
+          "refreshAfterChange": false
+        }
+      },
+      "fo": {
+        "dataSource": "foService",
+        "settings": {
+          "useBatch": false,
+          "refreshAfterChange": false
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "com.empresa.tmpc.view",
+        "controlId": "appNav",
+        "controlAggregation": "pages",
+        "bypassed": {
+          "target": "notFound"
+        },
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "planning",
+          "pattern": "",
+          "target": "planning"
+        },
+        {
+          "name": "config",
+          "pattern": "config",
+          "target": "config"
+        },
+        {
+          "name": "vehicles",
+          "pattern": "vehicles",
+          "target": "vehicles"
+        },
+        {
+          "name": "vehicleDetail",
+          "pattern": "vehicles/{vehicleId}",
+          "target": "vehicleDetail"
+        },
+        {
+          "name": "drivers",
+          "pattern": "drivers",
+          "target": "drivers"
+        },
+        {
+          "name": "driverDetail",
+          "pattern": "drivers/{driverId}",
+          "target": "driverDetail"
+        },
+        {
+          "name": "freightOrders",
+          "pattern": "fo",
+          "target": "freightOrders"
+        },
+        {
+          "name": "foDetail",
+          "pattern": "fo/{planId}",
+          "target": "foDetail"
+        }
+      ],
+      "targets": {
+        "planning": {
+          "viewName": "Planning",
+          "viewLevel": 1
+        },
+        "config": {
+          "viewName": "Config",
+          "viewLevel": 1
+        },
+        "vehicles": {
+          "viewName": "Vehicle",
+          "viewLevel": 1
+        },
+        "vehicleDetail": {
+          "viewName": "VehicleDetail",
+          "viewLevel": 2
+        },
+        "drivers": {
+          "viewName": "Driver",
+          "viewLevel": 1
+        },
+        "driverDetail": {
+          "viewName": "DriverDetail",
+          "viewLevel": 2
+        },
+        "freightOrders": {
+          "viewName": "FreightOrders",
+          "viewLevel": 1
+        },
+        "foDetail": {
+          "viewName": "FODetail",
+          "viewLevel": 2
+        },
+        "notFound": {
+          "viewName": "NotFound",
+          "viewLevel": 3
+        }
+      }
+    }
+  }
+}
